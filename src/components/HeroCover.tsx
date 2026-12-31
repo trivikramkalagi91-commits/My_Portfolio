@@ -92,18 +92,18 @@ export function HeroCover() {
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
           className="pointer-events-none select-none text-center"
         >
-          <h1 className="font-poster poster-crimson text-[23vw] leading-[0.82] tracking-[-0.025em] sm:text-[21vw] md:text-[18.5vw] lg:text-[248px]">
+          <h1 className="font-poster poster-crimson text-[24.5vw] leading-[0.82] tracking-[-0.02em] sm:text-[22.5vw] md:text-[21vw] lg:text-[310px]">
             TRIVIKRAM
           </h1>
         </motion.div>
 
-        {/* Full waist-up portrait scaled large & commanding in front of crimson letters */}
+        {/* Full waist-up portrait pushed slightly down so TRIVIKRAM reads clearly */}
         <motion.div
           style={{ y: portraitY, scale: portraitScale }}
           initial={{ opacity: 0, y: 44 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="relative -mt-[23vw] -mb-[18%] flex items-end justify-center sm:-mt-[21vw] md:-mt-[20vw] lg:-mt-[278px] lg:-mb-[238px]"
+          className="relative -mt-[14vw] -mb-[24%] flex items-end justify-center sm:-mt-[13vw] md:-mt-[12vw] lg:-mt-[175px] lg:-mb-[315px]"
         >
           <div className="relative w-[490px] sm:w-[630px] md:w-[760px] lg:w-[890px]">
             {showReal ? (
@@ -141,7 +141,7 @@ export function HeroCover() {
             {/* Bottom-left taped proof card (drifts left on scroll) */}
             <motion.div
               style={{ x: noteLeftX }}
-              className="pointer-events-none absolute bottom-[36%] left-[2%] hidden -rotate-3 lg:block"
+              className="pointer-events-none absolute bottom-[44%] left-[1%] hidden -rotate-3 lg:block"
             >
               <div className="paper-sheet torn-strip px-4 py-2.5">
                 <p className="font-dossier text-[10px] font-bold tracking-[0.16em] text-[#cf1818]">
