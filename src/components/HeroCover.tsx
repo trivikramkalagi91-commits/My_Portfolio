@@ -97,13 +97,13 @@ export function HeroCover() {
           </h1>
         </motion.div>
 
-        {/* Full waist-up portrait pushed slightly down so TRIVIKRAM reads clearly */}
+        {/* Full waist-up portrait aligned so hair reaches exact midpoint of TRIVIKRAM */}
         <motion.div
           style={{ y: portraitY, scale: portraitScale }}
           initial={{ opacity: 0, y: 44 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="relative -mt-[14vw] -mb-[24%] flex items-end justify-center sm:-mt-[13vw] md:-mt-[12vw] lg:-mt-[175px] lg:-mb-[315px]"
+          className="relative -mt-[21vw] -mb-[19%] flex items-end justify-center sm:-mt-[19vw] md:-mt-[18vw] lg:-mt-[216px] lg:-mb-[274px]"
         >
           <div className="relative w-[490px] sm:w-[630px] md:w-[760px] lg:w-[890px]">
             {showReal ? (
