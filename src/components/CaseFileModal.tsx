@@ -82,6 +82,14 @@ export function CaseFileModal({
             )}
 
             <div className="mt-6 space-y-5 border-t border-dashed border-[#171411]/25 pt-5">
+              <div className="rounded-xs border-l-4 border-[#cf1818] bg-[#cf1818]/[0.06] px-4 py-3">
+                <p className="font-dossier text-[10px] font-bold tracking-[0.18em] text-[#cf1818]">
+                  00 / MY ROLE
+                </p>
+                <p className="mt-1 text-sm font-medium leading-relaxed text-[#171411]">
+                  {item.myRole}
+                </p>
+              </div>
               <div>
                 <p className="font-dossier text-[10px] font-bold tracking-[0.18em] text-[#cf1818]">
                   01 / THE PROBLEM

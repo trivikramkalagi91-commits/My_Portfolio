@@ -8,6 +8,7 @@ export interface CaseFile {
   year: string;
   category: ("PODIUM" | "AI / ML" | "SECURITY")[];
   rotation: number; // slight natural tilt in degrees for the evidence board
+  myRole: string;
   problem: string;
   build: string;
   outcome: string;
@@ -15,6 +16,21 @@ export interface CaseFile {
   repoUrl: string;
   liveUrl?: string;
   accentLabel: string;
+}
+
+export interface HackathonWin {
+  id: string;
+  rank: string;
+  event: string;
+  location: string;
+  date: string;
+  project: string;
+  role: string;
+  summary: string;
+  certificateUrl?: string; // Drop file in public/certificates/ and set path here
+  photoUrl?: string; // Drop podium photo in public/certificates/ and set path here
+  projectUrl?: string;
+  rotation: number;
 }
 
 export interface UpstreamRepo {
@@ -148,6 +164,8 @@ export const CASE_FILES: CaseFile[] = [
     year: "Nov 2026",
     category: ["PODIUM", "AI / ML"],
     rotation: -2.2,
+    myRole:
+      "Team Lead — drove system architecture, FalkorDB graph schema, change-impact workflow, and AI-assisted backend core.",
     problem:
       "AI coding agents frequently break distant modules because they edit files blindly without understanding how imports cascade across a real repository.",
     build:
@@ -169,6 +187,8 @@ export const CASE_FILES: CaseFile[] = [
     year: "Oct 2026",
     category: ["PODIUM", "AI / ML", "SECURITY"],
     rotation: 1.8,
+    myRole:
+      "Team Lead — led product & system architecture, local WebAssembly rule-matching flow, and AI-assisted backend core.",
     problem:
       "AI chatbots ignore user formatting, tone, and policy rules mid-conversation, and server-side guardrails add unacceptable streaming latency and privacy risk.",
     build:
@@ -189,6 +209,8 @@ export const CASE_FILES: CaseFile[] = [
     year: "Nov 2026",
     category: ["SECURITY"],
     rotation: -1.4,
+    myRole:
+      "Team Lead — designed zero-trust revocation architecture, ML-KEM-768 protection flow, and AI-assisted backend core.",
     problem:
       "When an identity token is compromised, slow session invalidation leaves sensitive reads exposed — and classical key exchange faces future quantum threats.",
     build:
@@ -209,6 +231,8 @@ export const CASE_FILES: CaseFile[] = [
     year: "Aug 2026",
     category: ["AI / ML"],
     rotation: 2.1,
+    myRole:
+      "Team Lead — architected the Triple-Lens analytics backend, API failover pipeline, and AI-assisted RAG/graph core.",
     problem:
       "Investigators sift through fragmented FIR records manually, making it slow to spot repeat offender links and emerging geographic crime hotspots.",
     build:
@@ -228,6 +252,8 @@ export const CASE_FILES: CaseFile[] = [
     year: "Aug 2026",
     category: ["AI / ML"],
     rotation: -1.7,
+    myRole:
+      "Team Lead — architected self-healing scraper orchestration, health-scoring engine, and AI-assisted backend core.",
     problem:
       "Production scrapers silently break whenever financial news websites alter their DOM structure, corrupting downstream market pipelines.",
     build:
@@ -249,6 +275,8 @@ export const CASE_FILES: CaseFile[] = [
     year: "May 2026",
     category: ["PODIUM", "AI / ML"],
     rotation: 1.5,
+    myRole:
+      "Team Lead — shaped overall architecture, advisory workflow logic, and AI-assisted backend core.",
     problem:
       "Smallholder farmers need timely, localized guidance on crop health, schemes, and market decisions without navigating clunky portals.",
     build:
@@ -313,6 +341,60 @@ export const UPSTREAM_REPOS: UpstreamRepo[] = [
       { number: 2006, label: "enforce border-box layout constraints", url: "https://github.com/ronisarkarexe/story-spark-ai/pull/2006", date: "2026-06-02" },
       { number: 1259, label: "add brand logo to navigation header", url: "https://github.com/ronisarkarexe/story-spark-ai/pull/1259", date: "2026-05-31" },
     ],
+  },
+];
+
+export const HACKATHON_WINS: HackathonWin[] = [
+  {
+    id: "sarvam",
+    rank: "2ND PLACE",
+    event: "Sarvam Hackathon",
+    location: "REVA University, Bengaluru",
+    date: "Nov 2026",
+    project: "Ripple",
+    role: "Team Lead · Architecture & AI-Assisted Backend Core",
+    summary:
+      "Built an MCP server mapping codebase imports into a FalkorDB graph so AI coding agents see blast radius and safe edit order.",
+    projectUrl: "https://ripple.embarko.app",
+    rotation: -1.4,
+  },
+  {
+    id: "yc-moss",
+    rank: "3RD PLACE",
+    event: "YC Fall 2026 × Moss Hackathon",
+    location: "AI House Bangalore",
+    date: "Oct 2026",
+    project: "Litigo",
+    role: "Team Lead · Architecture & AI-Assisted Backend Core",
+    summary:
+      "Chrome Extension (Manifest V3) enforcing custom AI rules locally via 128-d cosine similarity in WebAssembly (moss.wasm).",
+    projectUrl: "https://litigo-ai.vercel.app",
+    rotation: 1.2,
+  },
+  {
+    id: "katha",
+    rank: "TOP 3 AWARD",
+    event: "Katha Hackathon",
+    location: "Bengaluru",
+    date: "May 2026",
+    project: "Kisan Platform",
+    role: "Team Lead · Architecture & AI-Assisted Backend Core",
+    summary:
+      "Top 3 Innovation Award for building an AI-powered farmer advisory platform on the MERN stack.",
+    projectUrl: "https://kisan-platform-nu.vercel.app",
+    rotation: -1.0,
+  },
+  {
+    id: "college-podium",
+    rank: "2ND / 3RD PLACE",
+    event: "Additional College Hackathon Podium",
+    location: "Bengaluru (Certificate pending)",
+    date: "2026",
+    project: "Team Lead Entry",
+    role: "Team Lead · Architecture & AI-Assisted Backend Core",
+    summary:
+      "Part of 4× podium streak as team leader. Event details, certificate scan, and team photo slot ready to drop in.",
+    rotation: 1.5,
   },
 ];
 

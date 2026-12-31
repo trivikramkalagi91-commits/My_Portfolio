@@ -1,3 +1,4 @@
+import { AwardsVault } from "@/components/AwardsVault";
 import { DispatchFooter } from "@/components/DispatchFooter";
 import { EvidenceBoard } from "@/components/EvidenceBoard";
 import { HeroCover } from "@/components/HeroCover";
@@ -13,6 +14,7 @@ export default function Home() {
       <HeroCover />
       <SubjectCollage />
       <EvidenceBoard />
+      <AwardsVault />
       <UpstreamReceipt />
       <StoryTimeline />
       <DispatchFooter />

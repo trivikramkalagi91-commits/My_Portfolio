@@ -6,9 +6,10 @@ import { PROFILE } from "@/data/dossier";
 const NAV_ITEMS = [
   { href: "#profile", label: "01 PROFILE" },
   { href: "#evidence", label: "02 EVIDENCE" },
-  { href: "#upstream", label: "03 UPSTREAM" },
-  { href: "#timeline", label: "04 TIMELINE" },
-  { href: "#dispatch", label: "05 DISPATCH" },
+  { href: "#awards", label: "03 AWARDS" },
+  { href: "#upstream", label: "04 SIGNAL" },
+  { href: "#timeline", label: "05 STORY" },
+  { href: "#dispatch", label: "06 DISPATCH" },
 ];
 
 export function Navbar() {

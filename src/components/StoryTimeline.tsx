@@ -14,7 +14,7 @@ export function StoryTimeline() {
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="mb-14 text-center">
           <p className="font-dossier text-[11px] font-semibold tracking-[0.22em] text-[#ea2b24]">
-            CHAPTER 04 // CHRONOLOGY
+            CHAPTER 05 // CHRONOLOGY
           </p>
           <h2 className="font-poster mt-1 text-4xl tracking-tight text-[#f3ede2] sm:text-6xl">
             HOW WE GOT HERE

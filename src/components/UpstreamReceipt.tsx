@@ -1,15 +1,43 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, ChevronDown, GitMerge, Trophy } from "lucide-react";
 import { PROFILE, UPSTREAM_REPOS } from "@/data/dossier";
 import { CoffeeRing, Tape } from "./PaperArtifacts";
 
+interface ContribDay {
+  date: string;
+  count: number;
+  level: number;
+}
+
+interface LeetCodeStats {
+  total: number;
+  easy: number;
+  medium: number;
+  hard: number;
+  badges: string[];
+  live: boolean;
+}
+
+const DOT_COLORS = ["#1a1616", "#541111", "#8c1515", "#cf1818", "#ff564c"];
+
 export function UpstreamReceipt() {
   const [openRepo, setOpenRepo] = useState<string>("SecDev");
   const [contribs, setContribs] = useState(PROFILE.stats.contributionsFallback);
   const [activeDays, setActiveDays] = useState(PROFILE.stats.activeDaysFallback);
+  const [days, setDays] = useState<ContribDay[]>([]);
+  const [hovered, setHovered] = useState<ContribDay | null>(null);
+
+  const [lc, setLc] = useState<LeetCodeStats>({
+    total: 87,
+    easy: 62,
+    medium: 24,
+    hard: 1,
+    badges: ["50 Days Badge 2026"],
+    live: false,
+  });
 
   useEffect(() => {
     fetch(
@@ -18,42 +46,73 @@ export function UpstreamReceipt() {
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (!data) return;
-        const list = Array.isArray(data.contributions)
+        const list: ContribDay[] = Array.isArray(data.contributions)
           ? data.contributions
           : [];
         const total =
           data.total?.lastYear ??
-          list.reduce(
-            (sum: number, d: { count?: number }) => sum + (d.count || 0),
-            0
-          );
-        const days = list.filter((d: { count?: number }) => (d.count || 0) > 0)
-          .length;
+          list.reduce((sum, d) => sum + (d.count || 0), 0);
+        const active = list.filter((d) => (d.count || 0) > 0).length;
+        if (list.length > 0) setDays(list);
         if (total > 0) setContribs(total);
-        if (days > 0) setActiveDays(days);
+        if (active > 0) setActiveDays(active);
       })
       .catch(() => {
-        // Keep accurate fallback metrics silently
+        // Keep clean fallback metrics
+      });
+
+    fetch("/api/leetcode")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data || typeof data.total !== "number") return;
+        setLc({
+          total: data.total,
+          easy: data.easy ?? 0,
+          medium: data.medium ?? 0,
+          hard: data.hard ?? 0,
+          badges: Array.isArray(data.badges) ? data.badges : [],
+          live: Boolean(data.live),
+        });
+      })
+      .catch(() => {
+        // Keep clean fallback metrics
       });
   }, []);
+
+  const weeks = useMemo(() => {
+    if (days.length === 0) return [];
+    const first = new Date(days[0].date + "T00:00:00");
+    const padStart = first.getDay(); // 0=Sun..6=Sat
+    const padded: (ContribDay | null)[] = [
+      ...Array(padStart).fill(null),
+      ...days,
+    ];
+    const cols: (ContribDay | null)[][] = [];
+    for (let i = 0; i < padded.length; i += 7) {
+      cols.push(padded.slice(i, i + 7));
+    }
+    return cols;
+  }, [days]);
+
+  const maxBar = Math.max(lc.total, 1);
 
   return (
     <section
       id="upstream"
-      className="desk-mat relative w-full overflow-hidden border-t border-white/10 py-20 sm:py-28"
+      className="relative w-full overflow-hidden border-t border-white/10 bg-[#0c0909] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-4">
           <div>
             <p className="font-dossier text-[11px] font-semibold tracking-[0.2em] text-[#ea2b24]">
-              CHAPTER 03 // UPSTREAM &amp; LIVE SIGNAL
+              CHAPTER 04 // UPSTREAM &amp; LIVE SIGNAL
             </p>
             <h2 className="font-poster mt-1 text-4xl tracking-tight text-[#f3ede2] sm:text-5xl">
               RECEIPT OF WORK
             </h2>
           </div>
           <p className="font-marker text-2xl text-[#ea2b24] rotate-1">
-            19 PRs actually merged!
+            live GitHub &amp; LeetCode telemetry
           </p>
         </div>
 
@@ -89,9 +148,7 @@ export function UpstreamReceipt() {
                     <div key={repo.name} className="py-3">
                       <button
                         type="button"
-                        onClick={() =>
-                          setOpenRepo(isOpen ? "" : repo.name)
-                        }
+                        onClick={() => setOpenRepo(isOpen ? "" : repo.name)}
                         className="flex w-full items-center justify-between gap-3 text-left"
                       >
                         <div>
@@ -161,7 +218,7 @@ export function UpstreamReceipt() {
             </div>
           </motion.div>
 
-          {/* RIGHT: Live GitHub + LeetCode signal cards */}
+          {/* RIGHT: Live GitHub SIGNAL Dot-Grid + Live Auto-Updating LeetCode Breakdown */}
           <div className="flex flex-col gap-6 lg:col-span-5">
             {/* GitHub live signal */}
             <motion.div
@@ -169,34 +226,93 @@ export function UpstreamReceipt() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, delay: 0.08 }}
-              className="rounded-sm border border-white/15 bg-[#110f0f] p-6 shadow-[0_24px_48px_-18px_rgba(0,0,0,0.9)]"
+              className="rounded-sm border border-white/15 bg-[#110f0f] p-5 shadow-[0_24px_48px_-18px_rgba(0,0,0,0.9)]"
             >
               <div className="flex items-center justify-between">
                 <span className="font-dossier text-[10px] font-bold tracking-[0.2em] text-[#ea2b24]">
-                  LIVE SIGNAL // GITHUB
+                  SIGNAL // GITHUB 12M
                 </span>
                 <span className="inline-flex items-center gap-1.5 font-dossier text-[10px] text-[#3fb950]">
                   <span className="h-2 w-2 rounded-full bg-[#3fb950] shadow-[0_0_8px_#3fb950]" />
-                  SYNCED
+                  LIVE
                 </span>
               </div>
 
-              <div className="mt-5 grid grid-cols-2 gap-4">
-                <div className="rounded-xs border border-white/10 bg-black/40 p-4">
-                  <p className="font-poster text-4xl text-[#f3ede2]">
+              <div className="mt-4 grid grid-cols-2 gap-3">
+                <div className="rounded-xs border border-white/10 bg-black/40 p-3.5">
+                  <p className="font-poster text-3xl text-[#f3ede2]">
                     {contribs.toLocaleString()}
                   </p>
-                  <p className="font-dossier mt-1 text-[10px] uppercase tracking-wider text-[#9c9286]">
+                  <p className="font-dossier mt-0.5 text-[9.5px] uppercase tracking-wider text-[#9c9286]">
                     Contributions · 12m
                   </p>
                 </div>
-                <div className="rounded-xs border border-white/10 bg-black/40 p-4">
-                  <p className="font-poster text-4xl text-[#ea2b24]">
+                <div className="rounded-xs border border-white/10 bg-black/40 p-3.5">
+                  <p className="font-poster text-3xl text-[#ea2b24]">
                     {activeDays}
                   </p>
-                  <p className="font-dossier mt-1 text-[10px] uppercase tracking-wider text-[#9c9286]">
+                  <p className="font-dossier mt-0.5 text-[9.5px] uppercase tracking-wider text-[#9c9286]">
                     Active Days · 12m
                   </p>
+                </div>
+              </div>
+
+              {/* Live Crimson SIGNAL Dot Grid */}
+              <div className="mt-4 overflow-x-auto rounded-xs border border-white/10 bg-black/50 p-3">
+                {weeks.length > 0 ? (
+                  <div className="flex min-w-[360px] gap-[3px]">
+                    {weeks.map((week, wi) => (
+                      <div key={wi} className="flex flex-col gap-[3px]">
+                        {week.map((day, di) =>
+                          day ? (
+                            <span
+                              key={day.date}
+                              onMouseEnter={() => setHovered(day)}
+                              onMouseLeave={() => setHovered(null)}
+                              style={{
+                                backgroundColor:
+                                  DOT_COLORS[
+                                    Math.max(0, Math.min(4, day.level || 0))
+                                  ],
+                              }}
+                              title={`${day.date}: ${day.count} contributions`}
+                              className="block h-[6px] w-[6px] rounded-[1.5px] transition-transform hover:scale-150"
+                            />
+                          ) : (
+                            <span
+                              key={`pad-${di}`}
+                              className="block h-[6px] w-[6px]"
+                            />
+                          )
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="py-5 text-center font-dossier text-[10px] text-[#7f766c]">
+                    Loading live contribution signal…
+                  </div>
+                )}
+
+                <div className="mt-2.5 flex items-center justify-between font-dossier text-[9px] text-[#8f867b]">
+                  <span>
+                    {hovered
+                      ? `${hovered.date} · ${hovered.count} contrib${
+                          hovered.count === 1 ? "" : "s"
+                        }`
+                      : "Hover dots for exact date"}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    Less
+                    {DOT_COLORS.map((c) => (
+                      <span
+                        key={c}
+                        style={{ backgroundColor: c }}
+                        className="inline-block h-2 w-2 rounded-[2px]"
+                      />
+                    ))}
+                    More
+                  </span>
                 </div>
               </div>
 
@@ -204,14 +320,14 @@ export function UpstreamReceipt() {
                 href={PROFILE.github}
                 target="_blank"
                 rel="noreferrer"
-                className="font-dossier mt-5 inline-flex w-full items-center justify-between rounded-xs border border-white/15 bg-white/5 px-4 py-2.5 text-[11px] font-semibold tracking-[0.12em] text-[#f3ede2] transition-colors hover:border-[#cf1818] hover:bg-[#cf1818] hover:text-white"
+                className="font-dossier mt-4 inline-flex w-full items-center justify-between rounded-xs border border-white/15 bg-white/5 px-4 py-2.5 text-[10.5px] font-semibold tracking-[0.12em] text-[#f3ede2] transition-colors hover:border-[#cf1818] hover:bg-[#cf1818] hover:text-white"
               >
                 <span>GITHUB.COM/{PROFILE.handle.toUpperCase()}</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </motion.div>
 
-            {/* LeetCode ticket card */}
+            {/* Live Auto-Updating LeetCode Breakdown Ticket */}
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -222,27 +338,59 @@ export function UpstreamReceipt() {
               <Tape className="-top-3 right-6 h-5 w-16 rotate-6" variant="duct" />
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="font-dossier text-[10px] font-bold tracking-[0.2em] text-[#cf1818]">
-                    ALGORITHM GRIND
+                  <p className="font-dossier flex items-center gap-2 text-[10px] font-bold tracking-[0.2em] text-[#cf1818]">
+                    <span>LEETCODE · AUTO-SYNCED</span>
+                    {lc.live && (
+                      <span className="rounded-xs bg-[#1a7f37]/15 px-1.5 py-0.5 text-[8px] text-[#1a7f37]">
+                        LIVE
+                      </span>
+                    )}
                   </p>
                   <h4 className="font-poster mt-1 text-3xl text-[#171411]">
-                    LEETCODE · TRIVIKRAM17
+                    {lc.total} SOLVED
                   </h4>
-                  <p className="mt-1 text-xs font-medium text-[#3b342c]">
-                    <strong>{PROFILE.leetcodeSolved} problems solved</strong> in{" "}
-                    <strong>C++</strong> and <strong>SQL</strong>. Earned the{" "}
-                    <strong>50 Days Badge 2026</strong>.
+                  <p className="font-dossier text-[10px] text-[#5a5145]">
+                    Trivikram17 · C++ &amp; SQL ·{" "}
+                    {lc.badges[0] || "50 Days Badge 2026"}
                   </p>
                 </div>
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-sm bg-[#171411] text-[#ffd875]">
-                  <Trophy className="h-6 w-6" />
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-[#171411] text-[#ffd875]">
+                  <Trophy className="h-5 w-5" />
                 </div>
               </div>
+
+              {/* Easy / Medium / Hard progress bars */}
+              <div className="mt-4 space-y-2.5 border-t border-dashed border-[#171411]/25 pt-3.5">
+                {[
+                  { label: "EASY", count: lc.easy, color: "bg-[#1a7f37]" },
+                  { label: "MEDIUM", count: lc.medium, color: "bg-[#b06a00]" },
+                  { label: "HARD", count: lc.hard, color: "bg-[#cf1818]" },
+                ].map((tier) => (
+                  <div key={tier.label}>
+                    <div className="flex justify-between font-dossier text-[10px] font-bold text-[#171411]">
+                      <span>{tier.label}</span>
+                      <span>{tier.count}</span>
+                    </div>
+                    <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-[#171411]/12">
+                      <div
+                        className={`h-full rounded-full ${tier.color} transition-all duration-700`}
+                        style={{
+                          width: `${Math.max(
+                            3,
+                            Math.round((tier.count / maxBar) * 100)
+                          )}%`,
+                        }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+
               <a
                 href={PROFILE.leetcode}
                 target="_blank"
                 rel="noreferrer"
-                className="font-dossier mt-4 inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.14em] text-[#cf1818] hover:underline"
+                className="font-dossier mt-4 inline-flex items-center gap-1.5 text-[10.5px] font-bold tracking-[0.14em] text-[#cf1818] hover:underline"
               >
                 OPEN LEETCODE PROFILE <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
