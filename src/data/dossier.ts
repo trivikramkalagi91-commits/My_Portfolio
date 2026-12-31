@@ -27,8 +27,10 @@ export interface HackathonWin {
   project: string;
   role: string;
   summary: string;
-  certificateUrl?: string; // Drop file in public/certificates/ and set path here
-  photoUrl?: string; // Drop podium photo in public/certificates/ and set path here
+  certificateUrl?: string; // Preview image for certificate scan
+  certificatePdfUrl?: string; // Original PDF download/view link
+  certificateId?: string;
+  photoUrl?: string; // Podium / award ceremony photo
   projectUrl?: string;
   rotation: number;
 }
@@ -355,19 +357,24 @@ export const HACKATHON_WINS: HackathonWin[] = [
     role: "Team Lead · Architecture & AI-Assisted Backend Core",
     summary:
       "Built an MCP server mapping codebase imports into a FalkorDB graph so AI coding agents see blast radius and safe edit order.",
+    photoUrl: "/certificates/sarvam-photo.jpg",
     projectUrl: "https://ripple.embarko.app",
     rotation: -1.4,
   },
   {
     id: "yc-moss",
-    rank: "3RD PLACE",
+    rank: "3RD PLACE · ₹9,500",
     event: "YC Fall 2026 × Moss Hackathon",
-    location: "AI House Bangalore",
-    date: "Oct 2026",
+    location: "AI House Bangalore × HiDevs",
+    date: "Sep 2026",
     project: "Litigo",
     role: "Team Lead · Architecture & AI-Assisted Backend Core",
     summary:
-      "Chrome Extension (Manifest V3) enforcing custom AI rules locally via 128-d cosine similarity in WebAssembly (moss.wasm).",
+      "The Zero-Latency Builder Sprint. Chrome Extension (Manifest V3) enforcing custom AI rules locally via 128-d cosine similarity in WebAssembly (moss.wasm).",
+    photoUrl: "/certificates/yc-moss-photo.jpg",
+    certificateUrl: "/certificates/yc-moss-cert.png",
+    certificatePdfUrl: "/certificates/yc-moss-cert.pdf",
+    certificateId: "HiDevs/Moss/2026/09/W004",
     projectUrl: "https://litigo-ai.vercel.app",
     rotation: 1.2,
   },
