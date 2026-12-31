@@ -229,8 +229,8 @@ export function UpstreamReceipt() {
                     LEETCODE · TRIVIKRAM17
                   </h4>
                   <p className="mt-1 text-xs font-medium text-[#3b342c]">
-                    Consistent practice in <strong>C++</strong> and{" "}
-                    <strong>SQL</strong>. Earned the{" "}
+                    <strong>{PROFILE.leetcodeSolved} problems solved</strong> in{" "}
+                    <strong>C++</strong> and <strong>SQL</strong>. Earned the{" "}
                     <strong>50 Days Badge 2026</strong>.
                   </p>
                 </div>

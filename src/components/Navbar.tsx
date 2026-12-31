@@ -50,12 +50,22 @@ export function Navbar() {
           ))}
         </nav>
 
-        <a
-          href="#dispatch"
-          className="font-dossier rounded-sm border border-[#cf1818]/70 bg-[#cf1818]/15 px-3 py-1 text-[10px] font-semibold tracking-[0.16em] text-[#f7e7e5] transition-all hover:bg-[#cf1818] hover:text-white"
-        >
-          OPEN TO &apos;27
-        </a>
+        <div className="flex items-center gap-2">
+          <a
+            href={PROFILE.resumeUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="font-dossier rounded-sm border border-white/15 px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] text-[#e7dfd1] transition-colors hover:border-white/45 hover:text-white"
+          >
+            RESUME ↗
+          </a>
+          <a
+            href="#dispatch"
+            className="font-dossier rounded-sm border border-[#cf1818]/70 bg-[#cf1818]/15 px-3 py-1 text-[10px] font-semibold tracking-[0.16em] text-[#f7e7e5] transition-all hover:bg-[#cf1818] hover:text-white"
+          >
+            OPEN TO &apos;27
+          </a>
+        </div>
       </div>
     </header>
   );

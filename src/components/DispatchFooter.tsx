@@ -80,6 +80,14 @@ export function DispatchFooter() {
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-dashed border-[#171411]/30 pt-5 font-dossier text-[11px] font-bold tracking-[0.14em] text-[#171411]">
             <a
+              href={PROFILE.resumeUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 text-[#cf1818] hover:underline"
+            >
+              RESUME PDF <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+            <a
               href={PROFILE.github}
               target="_blank"
               rel="noreferrer"

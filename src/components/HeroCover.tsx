@@ -133,7 +133,15 @@ export function HeroCover() {
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            <a
+              href={PROFILE.resumeUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="font-dossier inline-flex items-center gap-1 rounded-sm border border-white/20 bg-white/5 px-3 py-2 text-[11px] font-semibold tracking-[0.12em] text-[#f3ede2] transition-colors hover:border-white/50 hover:bg-white/10"
+            >
+              RESUME PDF <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
             <a
               href={PROFILE.github}
               target="_blank"
