@@ -155,7 +155,7 @@ export function AwardsVault() {
               THE TROPHY VAULT
             </h2>
             <p className="mt-2 max-w-xl text-sm text-[#a8a095]">
-              4× hackathon podium finishes as team lead — real podium photos and
+              All 4 podium finishes as team lead — real podium photos and
               verified certificates pinned below.
             </p>
           </div>
