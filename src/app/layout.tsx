@@ -1,29 +1,47 @@
 import type { Metadata } from "next";
-import { Anton, Inter, JetBrains_Mono } from "next/font/google";
+import { Anton, Caveat, IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
 const anton = Anton({
-  variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400"],
+  weight: "400",
+  variable: "--font-anton",
+  display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-sans",
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-space",
+  display: "swap",
 });
 
-const mono = JetBrains_Mono({
-  variable: "--font-mono",
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-plex-mono",
+  display: "swap",
+});
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-caveat",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Trivikram Kalagi — Software Engineer & AI Builder",
+  title: "TRIVIKRAM KALAGI — Case File: TVK-2027",
   description:
-    "Portfolio of Trivikram Kalagi — software engineer, AI automation builder, open-source contributor (GSSOC), and hackathon winner.",
+    "Interactive builder dossier of Trivikram Kalagi — AI / GenAI builder, CSIT @ REVA University (9.74 SGPA), 4× hackathon podium finisher, Top 250 GSSoC '26 (19 merged PRs).",
+  openGraph: {
+    title: "TRIVIKRAM KALAGI — Case File: TVK-2027",
+    description:
+      "AI / GenAI builder & CSIT undergrad seeking 2027 ML / GenAI internships. Explore Ripple, Litigo, CheckMate, SIDDHI 2.0, Tathya, and 19 merged open-source PRs.",
+    url: "https://my-portfolio-tvk3.vercel.app",
+    siteName: "Trivikram Kalagi — Dossier",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -32,8 +50,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${anton.variable} ${inter.variable} ${mono.variable}`}>
-      <body className="bg-black text-ink antialiased overflow-x-clip selection:bg-lime selection:text-black">
+    <html
+      lang="en"
+      className={`${anton.variable} ${spaceGrotesk.variable} ${plexMono.variable} ${caveat.variable}`}
+    >
+      <body className="antialiased selection:bg-[#cf1818] selection:text-white">
+        <div className="grain-overlay" aria-hidden="true" />
         {children}
       </body>
     </html>
