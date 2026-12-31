@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
-import { motion } from "framer-motion";
+import React, { useMemo, useRef, useState } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { ArrowUpRight, FolderOpen } from "lucide-react";
 import { CASE_FILES, CaseFile } from "@/data/dossier";
 import { CaseFileModal } from "./CaseFileModal";
@@ -13,6 +13,16 @@ const FILTERS: Filter[] = ["ALL", "PODIUM", "AI / ML", "SECURITY"];
 export function EvidenceBoard() {
   const [filter, setFilter] = useState<Filter>("ALL");
   const [selected, setSelected] = useState<CaseFile | null>(null);
+  const boardRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: boardRef,
+    offset: ["start 80%", "end 55%"],
+  });
+  const stringLength = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 26,
+  });
 
   const visible = useMemo(() => {
     if (filter === "ALL") return CASE_FILES;
@@ -71,36 +81,39 @@ export function EvidenceBoard() {
           </div>
         </div>
 
-        {/* Red detective string SVG connecting pinned cards on desktop */}
-        <div className="relative">
+        {/* Red detective string SVG draws itself as you scroll onto the board */}
+        <div ref={boardRef} className="relative">
           <svg
             aria-hidden="true"
             viewBox="0 0 1200 680"
             preserveAspectRatio="none"
             className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
           >
-            <path
+            <motion.path
               d="M195 28 L 600 42 L 1005 26 L 1005 362 L 600 378 L 195 362 Z"
               fill="none"
               stroke="#cf1818"
-              strokeWidth="2.2"
-              strokeOpacity="0.62"
+              strokeWidth="2.4"
+              strokeOpacity="0.72"
+              style={{ pathLength: stringLength }}
             />
-            <path
+            <motion.path
               d="M195 28 L 600 378"
               fill="none"
               stroke="#cf1818"
-              strokeWidth="1.4"
+              strokeWidth="1.5"
               strokeDasharray="6 6"
-              strokeOpacity="0.38"
+              strokeOpacity="0.45"
+              style={{ pathLength: stringLength }}
             />
-            <path
+            <motion.path
               d="M1005 26 L 600 378"
               fill="none"
               stroke="#cf1818"
-              strokeWidth="1.4"
+              strokeWidth="1.5"
               strokeDasharray="6 6"
-              strokeOpacity="0.38"
+              strokeOpacity="0.45"
+              style={{ pathLength: stringLength }}
             />
           </svg>
 

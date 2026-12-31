@@ -337,9 +337,18 @@ export function SubjectCollage() {
           </div>
 
           <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-5 sm:gap-4">
-            {PROFILE.skills.keycaps.map((cap) => (
-              <div
+            {PROFILE.skills.keycaps.map((cap, idx) => (
+              <motion.div
                 key={cap.code}
+                initial={{ opacity: 0, y: 22, scale: 0.92 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{
+                  type: "spring",
+                  stiffness: 220,
+                  damping: 20,
+                  delay: idx * 0.045,
+                }}
                 className={`keycap flex h-28 flex-col items-center justify-center p-2.5 text-center ${KEYCAP_STYLES[cap.tone]}`}
               >
                 <span className="font-poster text-4xl leading-none tracking-wide">
@@ -351,7 +360,7 @@ export function SubjectCollage() {
                 <span className="font-dossier text-[8.5px] opacity-75">
                   {cap.sub}
                 </span>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>

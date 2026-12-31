@@ -1,28 +1,50 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion } from "framer-motion";
+import React, { useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Sparkles } from "lucide-react";
 import { PROFILE } from "@/data/dossier";
 import { RedArrowSvg, RedStamp } from "./PaperArtifacts";
 
 export function HeroCover() {
   const [showReal, setShowReal] = useState(false);
+  const heroRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  // Movie-poster multi-layer parallax depth
+  const titleY = useTransform(scrollYProgress, [0, 1], [0, -110]);
+  const titleScale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
+  const titleOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.18]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 58]);
+  const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 1.04]);
+  const noteLeftX = useTransform(scrollYProgress, [0, 1], [0, -56]);
+  const noteRightX = useTransform(scrollYProgress, [0, 1], [0, 56]);
+  const glowOpacity = useTransform(scrollYProgress, [0, 0.9], [1, 0.25]);
 
   return (
     <section
+      ref={heroRef}
       id="top"
       className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-[#070606] pt-20"
     >
       {/* Dramatic crimson spotlight + textured obsidian background */}
-      <div
+      <motion.div
         aria-hidden="true"
+        style={{ opacity: glowOpacity }}
         className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 68% 58% at 50% 48%, rgba(168,18,18,0.34) 0%, rgba(72,8,8,0.16) 44%, rgba(7,6,6,0.98) 78%)",
-        }}
-      />
+      >
+        <div
+          className="h-full w-full"
+          style={{
+            background:
+              "radial-gradient(ellipse 68% 60% at 50% 48%, rgba(178,20,20,0.36) 0%, rgba(72,8,8,0.18) 44%, rgba(7,6,6,0.98) 78%)",
+          }}
+        />
+      </motion.div>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-20"
@@ -35,47 +57,57 @@ export function HeroCover() {
 
       {/* Top classification bar */}
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-wrap items-start justify-between gap-3 px-4 pt-4 sm:px-6">
-        <div className="flex flex-col gap-1.5">
+        <motion.div
+          initial={{ opacity: 0, x: -18 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6 }}
+          className="flex flex-col gap-1.5"
+        >
           <RedStamp className="-rotate-2">CLASSIFIED · BUILDER DOSSIER</RedStamp>
           <span className="font-dossier text-[10px] tracking-[0.2em] text-[#8f867b]">
             BENGALURU, IN · B.TECH CSIT &apos;29
           </span>
-        </div>
+        </motion.div>
 
-        <button
+        <motion.button
+          initial={{ opacity: 0, x: 18 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6 }}
           type="button"
           onClick={() => setShowReal((prev) => !prev)}
           className="font-dossier inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-sm border border-white/15 bg-black/50 px-3 py-1.5 text-[10px] tracking-[0.14em] text-[#e7dfd1] backdrop-blur-sm transition-colors hover:border-[#cf1818] hover:text-white"
         >
           <Sparkles className="h-3 w-3 text-[#ea2b24]" />
           {showReal ? "VIEW COMIC ALTER" : "VIEW REAL PHOTO"}
-        </button>
+        </motion.button>
       </div>
 
-      {/* Monumental CONTROL-inspired center stage */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-center justify-end px-2 pt-6">
+      {/* Monumental CONTROL-inspired center stage with full waist-up silhouette */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-center justify-end px-2 pt-4">
         {/* Giant distressed crimson display typography BEHIND portrait */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.96, y: 24 }}
+          style={{ y: titleY, scale: titleScale, opacity: titleOpacity }}
+          initial={{ opacity: 0, scale: 0.94, y: 26 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
           className="pointer-events-none select-none text-center"
         >
-          <h1 className="font-poster poster-crimson text-[23vw] leading-[0.82] tracking-[-0.025em] sm:text-[21vw] md:text-[18.5vw] lg:text-[245px]">
+          <h1 className="font-poster poster-crimson text-[23vw] leading-[0.82] tracking-[-0.025em] sm:text-[21vw] md:text-[18.5vw] lg:text-[248px]">
             TRIVIKRAM
           </h1>
         </motion.div>
 
-        {/* Portrait rising cleanly in front of the crimson letters */}
+        {/* Full waist-up portrait rising cleanly in front of the crimson letters */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          style={{ y: portraitY, scale: portraitScale }}
+          initial={{ opacity: 0, y: 44 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-          className="relative -mt-[16vw] flex items-end justify-center sm:-mt-[15vw] md:-mt-[14vw] lg:-mt-[190px]"
+          transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          className="relative -mt-[17vw] flex items-end justify-center sm:-mt-[16vw] md:-mt-[15vw] lg:-mt-[210px]"
         >
-          <div className="relative w-[290px] sm:w-[350px] md:w-[410px] lg:w-[450px]">
+          <div className="relative w-[360px] sm:w-[460px] md:w-[540px] lg:w-[610px]">
             {showReal ? (
-              <div className="mx-auto mb-6 w-[250px] overflow-hidden rounded-sm border-4 border-[#ebe4d3] bg-[#ebe4d3] p-2 shadow-[0_32px_64px_rgba(0,0,0,0.9)] -rotate-1 sm:w-[290px]">
+              <div className="mx-auto mb-8 w-[260px] overflow-hidden rounded-sm border-4 border-[#ebe4d3] bg-[#ebe4d3] p-2 shadow-[0_32px_64px_rgba(0,0,0,0.9)] -rotate-1 sm:w-[300px]">
                 <img
                   src="/images/trivikram-real.jpg"
                   alt="Trivikram Kalagi"
@@ -88,23 +120,29 @@ export function HeroCover() {
             ) : (
               <img
                 src="/images/trivikram-comic-cutout.png"
-                alt="Trivikram Kalagi — cel-shaded comic portrait"
-                className="mx-auto block w-full select-none drop-shadow-[0_24px_44px_rgba(0,0,0,0.92)]"
+                alt="Trivikram Kalagi — cel-shaded waist-up comic portrait"
+                className="mx-auto block w-full select-none drop-shadow-[0_24px_48px_rgba(0,0,0,0.92)]"
               />
             )}
 
-            {/* Hand-drawn red annotation arrow */}
-            <div className="pointer-events-none absolute top-[52%] -right-[58%] hidden lg:block">
+            {/* Hand-drawn red annotation arrow (drifts right on scroll) */}
+            <motion.div
+              style={{ x: noteRightX }}
+              className="pointer-events-none absolute top-[44%] -right-[30%] hidden lg:block"
+            >
               <RedArrowSvg className="w-24 rotate-[175deg]" />
               <p className="font-marker -mt-2 ml-4 text-2xl leading-none text-[#ea2b24] -rotate-3">
                 AI / GenAI builder
                 <br />
                 ships in 48h sprints!
               </p>
-            </div>
+            </motion.div>
 
-            {/* Bottom-left taped proof card */}
-            <div className="pointer-events-none absolute bottom-10 -left-[46%] hidden -rotate-3 lg:block">
+            {/* Bottom-left taped proof card (drifts left on scroll) */}
+            <motion.div
+              style={{ x: noteLeftX }}
+              className="pointer-events-none absolute bottom-12 -left-[22%] hidden -rotate-3 lg:block"
+            >
               <div className="paper-sheet torn-strip px-4 py-2.5">
                 <p className="font-dossier text-[10px] font-bold tracking-[0.16em] text-[#cf1818]">
                   VERIFIED RECORD
@@ -113,19 +151,19 @@ export function HeroCover() {
                   4× PODIUM · 19 PRS
                 </p>
               </div>
-            </div>
+            </motion.div>
           </div>
 
-          {/* Seamless vignette fade at bottom of suit shoulders */}
+          {/* Seamless soft vignette blend at bottom of suit waist */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#070606] via-[#070606]/70 to-transparent"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#070606] via-[#070606]/75 to-transparent"
           />
         </motion.div>
       </div>
 
       {/* Bottom editorial bar & chapter CTA */}
-      <div className="relative z-20 border-t border-white/10 bg-[#070606]/85 backdrop-blur-sm">
+      <div className="relative z-20 border-t border-white/10 bg-[#070606]/88 backdrop-blur-sm">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-4 sm:flex-row sm:px-6">
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-center sm:justify-start sm:text-left">
             <span className="font-dossier text-[11px] tracking-[0.14em] text-[#f3ede2]">
@@ -154,7 +192,7 @@ export function HeroCover() {
               href="#profile"
               className="font-dossier inline-flex items-center gap-1.5 rounded-sm bg-[#cf1818] px-4 py-2 text-[11px] font-semibold tracking-[0.14em] text-white shadow-[0_0_24px_rgba(207,24,24,0.45)] transition-all hover:bg-[#ea2b24]"
             >
-              OPEN THE DOSSIER <ArrowDown className="h-3.5 w-3.5" />
+              OPEN THE DOSSIER <ArrowDown className="h-3.5 w-3.5 animate-bounce" />
             </a>
           </div>
         </div>

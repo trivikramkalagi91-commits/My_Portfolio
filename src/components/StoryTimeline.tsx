@@ -1,18 +1,34 @@
 "use client";
 
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useRef } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { STORY_TIMELINE } from "@/data/dossier";
 import { RedStamp } from "./PaperArtifacts";
 
 export function StoryTimeline() {
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 75%", "end 60%"],
+  });
+  const lineScale = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 26,
+  });
+
   return (
     <section
       id="timeline"
       className="relative w-full overflow-hidden border-t border-white/10 bg-[#080707] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <div className="mb-14 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.5 }}
+          className="mb-14 text-center"
+        >
           <p className="font-dossier text-[11px] font-semibold tracking-[0.22em] text-[#ea2b24]">
             CHAPTER 05 // CHRONOLOGY
           </p>
@@ -22,13 +38,19 @@ export function StoryTimeline() {
           <p className="font-marker mt-1 text-2xl text-[#b7aea1]">
             16 months · 4 podiums · 19 PRs merged
           </p>
-        </div>
+        </motion.div>
 
-        <div className="relative">
-          {/* Vertical red detective string */}
+        <div ref={timelineRef} className="relative">
+          {/* Dim background guide line */}
           <div
             aria-hidden="true"
-            className="absolute top-0 bottom-0 left-5 w-[2px] bg-gradient-to-b from-[#cf1818]/20 via-[#cf1818] to-[#ea2b24] md:left-1/2 md:-translate-x-1/2"
+            className="absolute top-0 bottom-0 left-5 w-[2px] bg-white/10 md:left-1/2 md:-translate-x-1/2"
+          />
+          {/* Live scroll-drawn glowing crimson detective string */}
+          <motion.div
+            aria-hidden="true"
+            style={{ scaleY: lineScale }}
+            className="absolute top-0 bottom-0 left-5 w-[2.5px] origin-top bg-gradient-to-b from-[#8c1515] via-[#cf1818] to-[#ff4d42] shadow-[0_0_12px_rgba(234,43,36,0.65)] md:left-1/2 md:-translate-x-1/2"
           />
 
           <div className="space-y-10">
@@ -37,17 +59,25 @@ export function StoryTimeline() {
               return (
                 <motion.div
                   key={entry.date}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, x: isRight ? 36 : -36, y: 12 }}
+                  whileInView={{ opacity: 1, x: 0, y: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.45, delay: idx * 0.04 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: idx * 0.04,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   className={`relative flex flex-col md:flex-row ${
                     isRight ? "md:justify-end" : "md:justify-start"
                   }`}
                 >
                   {/* Pin dot on string */}
-                  <div
+                  <motion.div
                     aria-hidden="true"
+                    initial={{ scale: 0 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true, amount: 0.5 }}
+                    transition={{ type: "spring", stiffness: 280, damping: 18 }}
                     className={`absolute top-5 left-5 z-10 h-4 w-4 -translate-x-1/2 rounded-full border-2 md:left-1/2 ${
                       entry.highlight
                         ? "border-[#ffd9d6] bg-[#ea2b24] shadow-[0_0_16px_#ea2b24]"
@@ -61,7 +91,7 @@ export function StoryTimeline() {
                     }`}
                   >
                     <div
-                      className={`rounded-xs p-5 ${
+                      className={`rounded-xs p-5 transition-transform duration-200 hover:-translate-y-1 ${
                         entry.highlight
                           ? "paper-sheet -rotate-[0.6deg]"
                           : "border border-white/12 bg-[#121010] text-[#f3ede2]"
