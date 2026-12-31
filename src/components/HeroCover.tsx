@@ -103,9 +103,9 @@ export function HeroCover() {
           initial={{ opacity: 0, y: 44 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="relative -mt-[19vw] -mb-[13%] flex items-end justify-center sm:-mt-[18vw] md:-mt-[17vw] lg:-mt-[230px] lg:-mb-[165px]"
+          className="relative -mt-[23vw] -mb-[18%] flex items-end justify-center sm:-mt-[21vw] md:-mt-[20vw] lg:-mt-[278px] lg:-mb-[238px]"
         >
-          <div className="relative w-[440px] sm:w-[560px] md:w-[660px] lg:w-[740px]">
+          <div className="relative w-[490px] sm:w-[630px] md:w-[760px] lg:w-[890px]">
             {showReal ? (
               <div className="mx-auto mb-36 w-[260px] overflow-hidden rounded-sm border-4 border-[#ebe4d3] bg-[#ebe4d3] p-2 shadow-[0_32px_64px_rgba(0,0,0,0.9)] -rotate-1 sm:w-[300px] lg:mb-48">
                 <img
@@ -128,7 +128,7 @@ export function HeroCover() {
             {/* Hand-drawn red annotation arrow (drifts right on scroll) */}
             <motion.div
               style={{ x: noteRightX }}
-              className="pointer-events-none absolute top-[46%] -right-[14%] hidden lg:block"
+              className="pointer-events-none absolute top-[44%] -right-[6%] hidden lg:block"
             >
               <RedArrowSvg className="w-24 rotate-[175deg]" />
               <p className="font-marker -mt-2 ml-4 text-2xl leading-none text-[#ea2b24] -rotate-3">
@@ -141,7 +141,7 @@ export function HeroCover() {
             {/* Bottom-left taped proof card (drifts left on scroll) */}
             <motion.div
               style={{ x: noteLeftX }}
-              className="pointer-events-none absolute bottom-[30%] -left-[8%] hidden -rotate-3 lg:block"
+              className="pointer-events-none absolute bottom-[36%] left-[2%] hidden -rotate-3 lg:block"
             >
               <div className="paper-sheet torn-strip px-4 py-2.5">
                 <p className="font-dossier text-[10px] font-bold tracking-[0.16em] text-[#cf1818]">
