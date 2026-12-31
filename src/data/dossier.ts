@@ -173,7 +173,7 @@ export const CASE_FILES: CaseFile[] = [
     build:
       "Built an MCP server using TypeScript, ts-morph, and FalkorDB that parses a codebase's import graph, calculates blast radius, and returns a safe edit order before any refactor happens.",
     outcome:
-      "Took 2nd place at the Sarvam Hackathon (REVA University) leading the team, and deployed live on Embarko and Vercel.",
+      "Took 2nd place at the Sarvam Hackathon (REVA University) leading the team, winning ₹7,500 in Sarvam AI credits, and deployed live on Embarko and Vercel.",
     stack: ["TypeScript", "MCP", "FalkorDB", "ts-morph"],
     repoUrl: "https://github.com/trivikramkalagi91-commits/Ripple",
     liveUrl: "https://ripple.embarko.app",
@@ -349,14 +349,14 @@ export const UPSTREAM_REPOS: UpstreamRepo[] = [
 export const HACKATHON_WINS: HackathonWin[] = [
   {
     id: "sarvam",
-    rank: "2ND PLACE",
+    rank: "2ND PLACE · ₹7,500 CREDITS",
     event: "Sarvam Hackathon",
     location: "REVA University, Bengaluru",
     date: "Nov 2026",
     project: "Ripple",
     role: "Team Lead · Architecture & AI-Assisted Backend Core",
     summary:
-      "Built an MCP server mapping codebase imports into a FalkorDB graph so AI coding agents see blast radius and safe edit order.",
+      "Won 2nd place and ₹7,500 in Sarvam AI credits building an MCP server that maps codebase imports into a FalkorDB graph so AI coding agents see blast radius and safe edit order.",
     photoUrl: "/certificates/sarvam-photo.jpg",
     projectUrl: "https://ripple.embarko.app",
     rotation: -1.4,
