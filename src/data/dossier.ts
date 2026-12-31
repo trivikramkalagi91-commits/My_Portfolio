@@ -388,6 +388,7 @@ export const HACKATHON_WINS: HackathonWin[] = [
     role: "Team Lead · Architecture & AI-Assisted Backend Core",
     summary:
       "24-hour social impact hackathon organized by School of CSE, REVA University with GDG on Campus & OSCode (Apr 10–11, 2026). Built Kisan Platform on the MERN stack.",
+    photoUrl: "/certificates/katha-photo.jpg",
     certificateUrl: "/certificates/katha-cert.png",
     projectUrl: "https://kisan-platform-nu.vercel.app",
     rotation: -1.0,
