@@ -4,7 +4,7 @@ import React, { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Sparkles } from "lucide-react";
 import { PROFILE } from "@/data/dossier";
-import { RedArrowSvg, RedStamp } from "./PaperArtifacts";
+import { PushPin, RedArrowSvg, RedStamp, Tape } from "./PaperArtifacts";
 
 export function HeroCover() {
   const [showReal, setShowReal] = useState(false);
@@ -105,17 +105,34 @@ export function HeroCover() {
           transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
           className="relative -mt-[21vw] -mb-[19%] flex items-end justify-center sm:-mt-[19vw] md:-mt-[18vw] lg:-mt-[216px] lg:-mb-[274px]"
         >
-          <div className="relative w-[490px] sm:w-[630px] md:w-[760px] lg:w-[890px]">
+          <div className="relative aspect-square w-[490px] sm:w-[630px] md:w-[760px] lg:w-[890px]">
             {showReal ? (
-              <div className="mx-auto mb-36 w-[260px] overflow-hidden rounded-sm border-4 border-[#ebe4d3] bg-[#ebe4d3] p-2 shadow-[0_32px_64px_rgba(0,0,0,0.9)] -rotate-1 sm:w-[300px] lg:mb-48">
-                <img
-                  src="/images/trivikram-real.jpg"
-                  alt="Trivikram Kalagi"
-                  className="aspect-square w-full object-cover object-top grayscale contrast-125"
-                />
-                <p className="font-dossier mt-2 text-center text-[10px] tracking-[0.16em] text-[#171411]">
-                  SUBJECT: TRIVIKRAM KALAGI
-                </p>
+              <div className="relative z-10 flex h-full w-full items-start justify-center pt-[13%] sm:pt-[14%] lg:pt-[11%]">
+                <motion.div
+                  key="real-polaroid"
+                  initial={{ opacity: 0, scale: 0.92, rotate: -4 }}
+                  animate={{ opacity: 1, scale: 1, rotate: -1.5 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="paper-sheet relative w-[240px] rounded-xs p-2.5 pb-4 shadow-[0_32px_68px_rgba(0,0,0,0.92)] sm:w-[290px] md:w-[330px] lg:w-[385px] lg:p-3 lg:pb-5"
+                >
+                  <PushPin className="-top-2 left-1/2 -translate-x-1/2" />
+                  <Tape className="-top-3 right-6 h-5 w-16 rotate-[14deg]" />
+                  <div className="overflow-hidden border border-[#171411]/25 bg-[#121010]">
+                    <img
+                      src="/images/trivikram-real.jpg"
+                      alt="Trivikram Kalagi"
+                      className="aspect-square w-full object-cover object-top grayscale contrast-125"
+                    />
+                  </div>
+                  <div className="mt-2.5 flex items-center justify-between gap-2 px-0.5">
+                    <p className="font-dossier whitespace-nowrap text-[8.5px] font-bold tracking-[0.12em] text-[#171411] sm:text-[10px] sm:tracking-[0.14em]">
+                      SUBJECT: TRIVIKRAM KALAGI
+                    </p>
+                    <span className="font-dossier whitespace-nowrap text-[8px] font-bold tracking-[0.12em] text-[#cf1818] sm:text-[9px] sm:tracking-[0.14em]">
+                      TVK-2027
+                    </span>
+                  </div>
+                </motion.div>
               </div>
             ) : (
               <img
@@ -128,7 +145,7 @@ export function HeroCover() {
             {/* Hand-drawn red annotation arrow (drifts right on scroll) */}
             <motion.div
               style={{ x: noteRightX }}
-              className="pointer-events-none absolute top-[44%] -right-[6%] hidden lg:block"
+              className="pointer-events-none absolute top-[44%] -right-[6%] z-20 hidden lg:block"
             >
               <RedArrowSvg className="w-24 rotate-[175deg]" />
               <p className="font-marker -mt-2 ml-4 text-2xl leading-none text-[#ea2b24] -rotate-3">
@@ -141,7 +158,7 @@ export function HeroCover() {
             {/* Bottom-left taped proof card (drifts left on scroll) */}
             <motion.div
               style={{ x: noteLeftX }}
-              className="pointer-events-none absolute bottom-[44%] left-[1%] hidden -rotate-3 lg:block"
+              className="pointer-events-none absolute bottom-[44%] left-[1%] z-20 hidden -rotate-3 lg:block"
             >
               <div className="paper-sheet torn-strip px-4 py-2.5">
                 <p className="font-dossier text-[10px] font-bold tracking-[0.16em] text-[#cf1818]">
